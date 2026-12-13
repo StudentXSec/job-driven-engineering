@@ -1,0 +1,51 @@
+
+# Operating system artifacts
+.DS_Store
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Terraform local files and state
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+credentials
+secrets.json
+
+# Raw compliance evidence and local reports
+**/evidence/*
+!**/evidence/samples/
+!**/evidence/samples/**
+**/reports/local/
+
+# Local IDE configuration
+.vscode/
+.idea/
+
+# Temporary files and logs
+*.log
+*.tmp
