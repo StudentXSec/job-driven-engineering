@@ -29,6 +29,28 @@ variable "github_repository" {
   default     = "StudentXSec/job-driven-engineering"
 }
 
+variable "github_owner_id" {
+  description = "Immutable GitHub repository owner ID."
+  type        = string
+  default     = "231374482"
+
+  validation {
+    condition     = can(regex("^[0-9]+$", var.github_owner_id))
+    error_message = "GitHub owner ID must contain only digits."
+  }
+}
+
+variable "github_repository_id" {
+  description = "Immutable GitHub repository ID."
+  type        = string
+  default     = "1495541726"
+
+  validation {
+    condition     = can(regex("^[0-9]+$", var.github_repository_id))
+    error_message = "GitHub repository ID must contain only digits."
+  }
+}
+
 variable "github_branch" {
   description = "GitHub branch authorized to assume the monitoring role."
   type        = string

@@ -1,4 +1,12 @@
 
+# Construct the immutable GitHub OIDC subject.
+locals {
+  github_owner_name = split("/", var.github_repository)[0]
+  github_repo_name  = split("/", var.github_repository)[1]
+
+  github_oidc_subject = "repo:${local.github_owner_name}@${var.github_owner_id}/${local.github_repo_name}@${var.github_repository_id}:ref:refs/heads/${var.github_branch}"
+}
+
 # GitHub Actions OIDC identity provider.
 resource "aws_iam_openid_connect_provider" "github" {
   url = "https://token.actions.githubusercontent.com"
@@ -8,7 +16,7 @@ resource "aws_iam_openid_connect_provider" "github" {
   ]
 }
 
-# Restrict authentication to the designated repository and branch.
+# Restrict authentication to the immutable repository identity and branch.
 data "aws_iam_policy_document" "github_trust" {
   statement {
     sid     = "AllowGitHubActions"
@@ -25,9 +33,7 @@ data "aws_iam_policy_document" "github_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values = [
-        "repo:${var.github_repository}:ref:refs/heads/${var.github_branch}"
-      ]
+      values   = [local.github_oidc_subject]
     }
 
     condition {
