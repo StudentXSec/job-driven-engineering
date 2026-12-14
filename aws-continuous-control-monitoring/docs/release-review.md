@@ -71,8 +71,8 @@ The previously accepted informational disposition
 remains applicable.
 
 ### CCM-SEC-006
-| CCM-SEC-007 | Job-wide OIDC token permissions | Low | Proposed acceptance for lab |
-| CCM-SEC-008 | Python dependencies not hash-pinned | Low | Proposed acceptance for lab |
+| CCM-SEC-007 | Job-wide OIDC token permissions | Low | Accepted for lab |
+| CCM-SEC-008 | Python dependencies not hash-pinned | Low | Accepted for lab |
 | CCM-SEC-009 | Limited diagnostic log visibility | Informational | Documented |
 | CCM-SEC-010 | Unprotected main branch | Medium | Remediation pending public release |
 
