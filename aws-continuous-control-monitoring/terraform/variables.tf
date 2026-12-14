@@ -1,14 +1,7 @@
-
 variable "aws_region" {
   description = "AWS region for project infrastructure."
   type        = string
   default     = "us-east-1"
-}
-
-variable "aws_profile" {
-  description = "AWS CLI profile used for local provisioning."
-  type        = string
-  default     = "ccm-provisioner"
 }
 
 variable "project_name" {
@@ -26,13 +19,21 @@ variable "environment" {
 variable "github_repository" {
   description = "GitHub repository authorized for OIDC federation."
   type        = string
-  default     = "StudentXSec/job-driven-engineering"
+  nullable    = false
+
+  validation {
+    condition = can(regex(
+      "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+      var.github_repository
+    ))
+    error_message = "GitHub repository must use owner/repository format."
+  }
 }
 
 variable "github_owner_id" {
   description = "Immutable GitHub repository owner ID."
   type        = string
-  default     = "231374482"
+  nullable    = false
 
   validation {
     condition     = can(regex("^[0-9]+$", var.github_owner_id))
@@ -43,7 +44,7 @@ variable "github_owner_id" {
 variable "github_repository_id" {
   description = "Immutable GitHub repository ID."
   type        = string
-  default     = "1495541726"
+  nullable    = false
 
   validation {
     condition     = can(regex("^[0-9]+$", var.github_repository_id))

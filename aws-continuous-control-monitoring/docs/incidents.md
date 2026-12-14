@@ -591,9 +591,14 @@ The implemented workaround requires
 operators to manage temporary credential
 expiration.
 
-The original aws_profile Terraform
-variable remains present but is no
-longer consumed by the provider.
+The original aws_profile Terraform variable
+was no longer consumed by the provider.
+
+It was subsequently removed during the final
+infrastructure security review.
+
+A live Terraform plan returned exit code 0,
+confirming no infrastructure changes were required.
 
 The underlying provider credential
 resolution behavior has not been
@@ -607,7 +612,7 @@ conclusively diagnosed.
 | Use temporary environment credentials | Implemented |
 | Document credential refresh procedure | Implemented |
 | Avoid permanent credential workaround | Verified |
-| Remove unused profile variable | Proposed |
+| Remove unused profile variable | Implemented and verified |
 | Investigate direct provider authentication compatibility | Proposed |
 
 Operational status: Deployment functional.

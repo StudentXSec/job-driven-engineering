@@ -574,7 +574,6 @@ configuration parameters:
 | Variable | Purpose |
 |---|---|
 | aws_region | Primary assessment region |
-| aws_profile | Original profile configuration parameter |
 | project_name | Project resource naming |
 | environment | Environment identifier |
 | github_repository | GitHub owner and repository |
@@ -583,11 +582,11 @@ configuration parameters:
 | github_repository_id | Immutable GitHub repository identifier |
 | evidence_retention_days | Evidence retention period |
 
-The aws_profile variable remains in the
-configuration but is not currently consumed
-by the AWS provider.
+The AWS provider consumes temporary credentials
+from the local execution environment.
 
-It is a candidate for future configuration cleanup.
+The unused profile variable was removed during
+the final infrastructure security review.
 
 ### GitHub Identity Discovery
 
@@ -635,16 +634,40 @@ evidence_retention_days = 90
 
 Replace all identity placeholders before deployment.
 
-The original configuration contains defaults associated
-with the original deployment repository.
+The GitHub repository, owner ID, and repository ID
+are required configuration inputs without defaults.
 
-Another deployment must override those values.
+Each deployment must explicitly configure its own
+authorized GitHub repository identity.
+
+Repository identity inputs reject null values and
+validate repository and numeric ID formats.
 
 Repository identity identifiers are not authentication
 credentials, but deployment-specific configuration
 should remain explicit.
 
 ## 14. Terraform Deployment
+
+### Local Operational Data Protection
+
+Run `umask 077` before creating Terraform state,
+variable files, or saved plans.
+
+Existing state, backup, variable, and plan files
+should have permissions of 600.
+
+Verify permissions after Terraform operations.
+
+These files must remain excluded from Git.
+Restrictive permissions do not provide encryption
+or protection against privileged local access.
+
+Production deployments should use a secured remote
+state backend with access controls, encryption,
+locking, and auditability.
+
+### Infrastructure Initialization
 
 Initialize the Terraform working directory.
 
