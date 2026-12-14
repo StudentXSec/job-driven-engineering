@@ -63,3 +63,17 @@ variable "evidence_retention_days" {
   type        = number
   default     = 90
 }
+
+variable "lab_iam_username" {
+  description = "IAM user restricted to read-only access on project buckets."
+  type        = string
+  nullable    = false
+
+  validation {
+    condition = can(regex(
+      "^[A-Za-z0-9_+=,.@-]{1,64}$",
+      var.lab_iam_username
+    ))
+    error_message = "A valid IAM username is required."
+  }
+}

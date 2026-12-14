@@ -1258,3 +1258,34 @@ approach without claiming universal portability.
 Deployment procedures should be reviewed whenever
 infrastructure, dependencies, identity configuration,
 or workflow behavior changes.
+
+
+---
+
+## Deployment-specific IAM user restriction
+
+The Terraform deployment requires the lab_iam_username
+input in the local terraform.tfvars file.
+
+Example:
+
+    lab_iam_username = "example-lab-user"
+
+Replace the example with the actual IAM username for
+the deployment account.
+
+The current implementation assumes an IAM user without
+a custom IAM path.
+
+Terraform constructs the principal ARN using the
+deployment account ID and supplied username.
+
+Project bucket policies restrict direct access by this
+principal to designated object retrieval and listing
+operations.
+
+This restriction does not apply to authorized assumed
+roles and does not grant additional permissions.
+
+The local terraform.tfvars file must remain excluded
+from version control with permissions set to 0600.

@@ -164,3 +164,129 @@ It does not independently establish authorship, non-repudiation, or immutability
 S3 versioning provides version history but does not constitute immutable evidence storage.
 
 Monitoring results represent point-in-time assessments of explicitly scoped resources and do not establish SOC 2 certification or organization-wide compliance.
+
+
+---
+
+## CHG-004 — Project S3 Access Hardening
+
+### Finding
+
+- Finding ID: CCM-SEC-006
+- Original severity: Medium
+- Category: Excessive inherited permissions
+- Authorization: Account owner approved
+- Implementation status: Complete
+- Finding disposition: Partially mitigated
+
+### Risk
+
+The lab IAM user inherited AmazonS3FullAccess through
+an existing IAM group. This provided permissions beyond
+those required for independent evidence retrieval.
+
+Direct access could potentially allow unauthorized
+modification of evidence, audit logs, or bucket
+security configurations.
+
+### Remediation
+
+Implemented Terraform-managed resource-based explicit
+deny statements across all three project S3 buckets.
+
+The restriction matches the designated IAM user's
+principal ARN and excludes only the following actions:
+
+- s3:GetBucketLocation
+- s3:ListBucket
+- s3:ListBucketVersions
+- s3:GetObject
+- s3:GetObjectVersion
+
+The existing HTTPS enforcement and CloudTrail delivery
+permissions were retained.
+
+The restricted IAM username is supplied through a
+deployment-specific Terraform variable.
+
+### Change validation
+
+- Pre-change Terraform plan: No changes.
+- Deployment plan: 0 added, 3 changed, 0 destroyed.
+- Deployment result: Successful.
+- Post-change Terraform plan: No changes.
+- Saved plan permissions: 0600.
+- Deployment variables and saved plans excluded from Git.
+
+### Runtime authorization tests
+
+| Test | Expected | Observed |
+|---|---|---|
+| List evidence objects | Allow | Allow |
+| List audit log objects | Allow | Allow |
+| List test bucket objects | Allow | Allow |
+| Retrieve evidence bucket policy | Deny | Explicit deny |
+| Retrieve audit bucket policy | Deny | Explicit deny |
+| Retrieve test bucket policy | Deny | Explicit deny |
+| Upload disposable test object | Deny | Explicit deny |
+
+All seven runtime authorization tests passed.
+
+An initial upload test encountered client-side parameter
+validation and was excluded from the authorization results.
+The corrected test reached AWS and returned AccessDenied.
+
+No test object was created.
+
+### Operational regression results
+
+Assessment completed on December 14, 2026 (UTC).
+
+- GitHub Actions regression test job: Successful.
+- OIDC authentication: Successful.
+- Security controls evaluated: 10.
+- Resource evaluations: 18.
+- Passed: 18.
+- Failed: 0.
+- Errors: 0.
+- Pass rate: 100%.
+- Evidence persistence: Confirmed.
+- Independently verified historical assessments: 5.
+- CloudTrail logging: Enabled.
+- Reported CloudTrail delivery errors: None.
+- Actual compressed CloudTrail log files identified: 208.
+- Restricted IAM user audit log retrieval: Successful.
+
+### Residual risk and limitations
+
+The remediation restricts direct access by the designated
+IAM user to project buckets. It does not remove inherited
+S3 permissions outside those buckets.
+
+Authorized assumed roles retain their separate permissions.
+The provisioning role remains trusted and can modify
+project bucket policies.
+
+Evidence storage is not immutable.
+
+Destructive authorization tests were intentionally excluded.
+
+The saved plan resource scope was independently verified.
+Separate automated semantic validation output was not
+retained for review.
+
+CloudTrail log retrieval was verified, but cryptographic
+digest-chain validation was not performed.
+
+The finding is partially mitigated within the project scope.
+A production deployment should replace excessive inherited
+permissions with dedicated least-privilege identities.
+
+### Change outcome
+
+CHG-004 implementation completed successfully.
+
+The deployed restrictions were demonstrated through
+positive and negative authorization tests without
+disrupting monitoring, evidence retrieval, or audit
+log delivery.

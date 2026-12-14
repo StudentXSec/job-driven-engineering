@@ -6,6 +6,8 @@ locals {
     test       = local.test_bucket_name
     cloudtrail = local.cloudtrail_bucket_name
   }
+
+  lab_iam_user_arn = "arn:aws:iam::${local.account_id}:user/${var.lab_iam_username}"
 }
 
 # Create dedicated S3 buckets
@@ -68,10 +70,11 @@ resource "aws_s3_bucket_versioning" "project" {
   }
 }
 
-# Deny requests using unencrypted HTTP
+# Shared project bucket security policy
 data "aws_iam_policy_document" "secure_transport" {
   for_each = aws_s3_bucket.project
 
+  # Preserve the existing HTTPS-only security control.
   statement {
     sid    = "DenyInsecureTransport"
     effect = "Deny"
@@ -94,10 +97,43 @@ data "aws_iam_policy_document" "secure_transport" {
       values   = ["false"]
     }
   }
+
+  # Override excessive inherited S3 permissions
+  # when the designated IAM user accesses project
+  # buckets directly.
+  statement {
+    sid    = "DenyLabUserNonReadAccess"
+    effect = "Deny"
+
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+
+    not_actions = [
+      "s3:GetBucketLocation",
+      "s3:ListBucket",
+      "s3:ListBucketVersions",
+      "s3:GetObject",
+      "s3:GetObjectVersion"
+    ]
+
+    resources = [
+      each.value.arn,
+      "${each.value.arn}/*"
+    ]
+
+    condition {
+      test     = "ArnEquals"
+      variable = "aws:PrincipalArn"
+      values   = [local.lab_iam_user_arn]
+    }
+  }
 }
 
-# Apply HTTPS-only policies to evidence and test buckets.
-# The CloudTrail bucket policy will be defined separately.
+# Apply shared security policies to evidence and test
+# buckets. CloudTrail merges the same security policy
+# with its service-specific delivery permissions.
 resource "aws_s3_bucket_policy" "secure_transport" {
   for_each = {
     for key, bucket in aws_s3_bucket.project :
