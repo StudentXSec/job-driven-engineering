@@ -1,0 +1,185 @@
+{
+  "completed_at": "2026-12-13T22:51:44.864930+00:00",
+  "environment": "lab",
+  "evidence_type": "sanitized_derivative",
+  "project": "AWS Continuous Control Monitoring",
+  "provenance": {
+    "assessment_outcomes_preserved": true,
+    "assessment_timestamps_preserved": true,
+    "derived_from_actual_assessment": true,
+    "notice": "Publication-safe derivative. Not original operational evidence.",
+    "original_checksum_excluded": true,
+    "original_run_identifier_excluded": true,
+    "raw_observations_excluded": true,
+    "resource_identifiers_replaced": true
+  },
+  "results": [
+    {
+      "control_id": "IAM-01",
+      "evaluated_at": "2026-12-13T22:51:42.749235+00:00",
+      "resource": "sample-aws-account",
+      "service": "IAM",
+      "status": "PASS",
+      "title": "Root account MFA enabled"
+    },
+    {
+      "control_id": "IAM-02",
+      "evaluated_at": "2026-12-13T22:51:42.817073+00:00",
+      "resource": "sample-aws-account",
+      "service": "IAM",
+      "status": "PASS",
+      "title": "No root access keys"
+    },
+    {
+      "control_id": "IAM-03",
+      "evaluated_at": "2026-12-13T22:51:42.870440+00:00",
+      "resource": "sample-aws-account",
+      "service": "IAM",
+      "status": "FAIL",
+      "title": "IAM password policy baseline"
+    },
+    {
+      "control_id": "LOG-01",
+      "evaluated_at": "2026-12-13T22:51:43.279962+00:00",
+      "resource": "sample-monitoring-trail",
+      "service": "CloudTrail",
+      "status": "PASS",
+      "title": "CloudTrail actively logging"
+    },
+    {
+      "control_id": "S3-01",
+      "evaluated_at": "2026-12-13T22:51:43.524712+00:00",
+      "resource": "sample-evidence-bucket",
+      "service": "S3",
+      "status": "PASS",
+      "title": "S3 public access blocked"
+    },
+    {
+      "control_id": "S3-01",
+      "evaluated_at": "2026-12-13T22:51:43.684138+00:00",
+      "resource": "sample-test-bucket",
+      "service": "S3",
+      "status": "PASS",
+      "title": "S3 public access blocked"
+    },
+    {
+      "control_id": "S3-01",
+      "evaluated_at": "2026-12-13T22:51:43.835893+00:00",
+      "resource": "sample-cloudtrail-bucket",
+      "service": "S3",
+      "status": "PASS",
+      "title": "S3 public access blocked"
+    },
+    {
+      "control_id": "S3-02",
+      "evaluated_at": "2026-12-13T22:51:43.889539+00:00",
+      "resource": "sample-evidence-bucket",
+      "service": "S3",
+      "status": "PASS",
+      "title": "S3 default encryption enabled"
+    },
+    {
+      "control_id": "S3-02",
+      "evaluated_at": "2026-12-13T22:51:43.930905+00:00",
+      "resource": "sample-test-bucket",
+      "service": "S3",
+      "status": "PASS",
+      "title": "S3 default encryption enabled"
+    },
+    {
+      "control_id": "S3-02",
+      "evaluated_at": "2026-12-13T22:51:43.974282+00:00",
+      "resource": "sample-cloudtrail-bucket",
+      "service": "S3",
+      "status": "PASS",
+      "title": "S3 default encryption enabled"
+    },
+    {
+      "control_id": "S3-03",
+      "evaluated_at": "2026-12-13T22:51:44.017330+00:00",
+      "resource": "sample-evidence-bucket",
+      "service": "S3",
+      "status": "PASS",
+      "title": "S3 versioning enabled"
+    },
+    {
+      "control_id": "S3-03",
+      "evaluated_at": "2026-12-13T22:51:44.051954+00:00",
+      "resource": "sample-test-bucket",
+      "service": "S3",
+      "status": "PASS",
+      "title": "S3 versioning enabled"
+    },
+    {
+      "control_id": "S3-03",
+      "evaluated_at": "2026-12-13T22:51:44.091362+00:00",
+      "resource": "sample-cloudtrail-bucket",
+      "service": "S3",
+      "status": "PASS",
+      "title": "S3 versioning enabled"
+    },
+    {
+      "control_id": "S3-04",
+      "evaluated_at": "2026-12-13T22:51:44.140602+00:00",
+      "resource": "sample-evidence-bucket",
+      "service": "S3",
+      "status": "PASS",
+      "title": "S3 insecure transport denied"
+    },
+    {
+      "control_id": "S3-04",
+      "evaluated_at": "2026-12-13T22:51:44.180185+00:00",
+      "resource": "sample-test-bucket",
+      "service": "S3",
+      "status": "PASS",
+      "title": "S3 insecure transport denied"
+    },
+    {
+      "control_id": "S3-04",
+      "evaluated_at": "2026-12-13T22:51:44.223138+00:00",
+      "resource": "sample-cloudtrail-bucket",
+      "service": "S3",
+      "status": "PASS",
+      "title": "S3 insecure transport denied"
+    },
+    {
+      "control_id": "NET-01",
+      "evaluated_at": "2026-12-13T22:51:44.816069+00:00",
+      "resource": "sample-aws-region",
+      "service": "EC2",
+      "status": "PASS",
+      "title": "No unrestricted SSH or RDP ingress"
+    },
+    {
+      "control_id": "EC2-01",
+      "evaluated_at": "2026-12-13T22:51:44.864844+00:00",
+      "resource": "sample-aws-region",
+      "service": "EC2",
+      "status": "FAIL",
+      "title": "EBS encryption by default"
+    }
+  ],
+  "sample_id": "ccm-sample-baseline",
+  "schema_version": "portfolio-sample-1.0",
+  "scope": {
+    "account": "sample-aws-account",
+    "cloudtrail": "sample-monitoring-trail",
+    "monitored_buckets": [
+      "sample-evidence-bucket",
+      "sample-test-bucket",
+      "sample-cloudtrail-bucket"
+    ],
+    "region": "sample-aws-region"
+  },
+  "source_assessment_type": "manual",
+  "started_at": "2026-12-13T22:51:42.248482+00:00",
+  "summary": {
+    "errors": 0,
+    "failed": 2,
+    "not_applicable": 0,
+    "pass_rate": 88.89,
+    "passed": 16,
+    "total_controls": 10,
+    "total_evaluations": 18
+  }
+}
