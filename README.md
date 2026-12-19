@@ -39,13 +39,17 @@ collects timestamped evidence, verifies evidence integrity,
 detects configuration drift, and supports remediation
 validation and historical reporting.
 
+### Architecture
+<img width="1372" height="871" alt="image" src="https://github.com/user-attachments/assets/9ddc710f-3742-43ee-b4e8-0414da7e8f69" />
+
+
 | Engineering Metric | Result |
 |---|---|
 | Automated security controls | 10 |
 | Evaluations per assessment | 18 |
-| Automated tests passing | 172 |
-| Verified manual assessments | 4 |
-| Total recorded control evaluations | 72 |
+| Automated tests passing | 225 |
+| Verified manual assessments | 5 |
+| Total recorded control evaluations | 90 |
 | Latest validated baseline | 100% pass rate |
 | Controlled failure and recovery | Demonstrated |
 | Scheduled monitoring | Configured; observation period pending |
