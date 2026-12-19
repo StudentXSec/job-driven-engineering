@@ -17,7 +17,7 @@ IAM, OpenID Connect, and Amazon S3.
 | Evidence collection and verification | Operational |
 | Controlled failure and recovery | Validated |
 | Historical reporting | Operational |
-| Automated regression testing | 172 tests passing |
+| Automated regression testing | 225 tests passing |
 | Daily monitoring | Configured |
 | 14-day observation period | Pending completion |
 
