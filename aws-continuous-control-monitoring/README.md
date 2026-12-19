@@ -61,9 +61,9 @@ AWS assessments on December 13, 2026.
 |---|---:|
 | Unique security controls | 10 |
 | Evaluations per assessment | 18 |
-| Automated tests passing | 172 |
-| Verified manual assessments | 4 |
-| Total recorded evaluations | 72 |
+| Automated tests passing | 225 |
+| Verified manual assessments | 5 |
+| Total recorded evaluations | 90 |
 | Evaluation errors | 0 |
 | Latest validated pass rate | 100% |
 
