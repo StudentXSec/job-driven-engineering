@@ -647,11 +647,11 @@ Recommended production improvements:
 | Secure transport policy | Live AWS control assessments | Verified |
 | Evidence checksum verification | Independent object retrieval | Verified |
 | Temporary administrative permission removal | IAM console verification | Verified |
-| Automated regression testing | 172 passing tests | Verified |
+| Automated regression testing | 225 passing tests | Verified |
 | Terraform drift recovery | Controlled versioning restoration | Verified |
-| Historical evidence reporting | Four verified manual assessments | Verified |
+| Historical evidence reporting | 20 verified assessments | Verified |
 | Complete authorization negative testing | Not performed | Pending |
-| Scheduled monitoring reliability | Observation period | Pending |
+| Scheduled monitoring reliability | 15 scheduled assessments; one missed local date | Partially validated |
 | Publication security review | Final repository review | Pending |
 
 Implemented safeguards must not be interpreted

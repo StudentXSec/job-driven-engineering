@@ -179,8 +179,8 @@ Implementation baseline: December 13, 2026.
 | FR-02 | src/aws_client.py | Live AWS assessments | Verified |
 | FR-03 | src/evidence.py | Timestamped assessment documents | Verified |
 | FR-04 | src/evidence.py, src/storage.py | Local and S3 checksum verification | Verified |
-| FR-05 | terraform/s3.tf, src/storage.py | Four stored manual assessments | Verified |
-| FR-06 | GitHub Actions workflow | Daily schedule configured | Configured |
+| FR-05 | terraform/s3.tf, src/storage.py | 20 verified stored assessments | Verified |
+| FR-06 | GitHub Actions workflow | Daily schedule and 15 scheduled assessments | Verified |
 | FR-07 | GitHub Actions workflow | Successful manual executions | Verified |
 | FR-08 | src/models.py, src/engine.py | Regression tests and workflow outcomes | Verified |
 | FR-09 | src/reporting.py | Sanitized assessment summaries | Verified |
@@ -188,7 +188,7 @@ Implementation baseline: December 13, 2026.
 | FR-11 | terraform/s3.tf | Terraform recovery and successful retest | Verified |
 | FR-12 | src/history_main.py | Independent evidence retrieval | Verified |
 | FR-13 | src/history.py | Markdown and CSV acceptance testing | Verified |
-| FR-14 | GitHub Actions and S3 | Fourteen-day observation period | Pending |
+| FR-14 | GitHub Actions and S3 | Fourteen-day window; 13 distinct local dates covered | Partially met |
 
 ## 11. Security Requirements Traceability
 
@@ -227,7 +227,7 @@ testing of every possible authorization path.
 | OR-03 | src/main.py and workflow | Exit handling and observed authentication failure | Partially verified |
 | OR-04 | GitHub Actions workflow | Successful workflow with detected findings | Verified |
 | OR-05 | Terraform lifecycle policies | Deployed retention configuration | Implemented |
-| OR-06 | Cost-conscious architecture and budgets | Billing review and usage controls | Ongoing |
+| OR-06 | Cost-conscious architecture and budgets | Financial assurance review completed | Verified at review date |
 | OR-07 | docs/remediation.md | Documented changes and recovery | Verified |
 | OR-08 | Deployment and operations documentation | Documentation and reproducibility review | Pending |
 | OR-09 | Sanitization and repository review | Final publication review | Pending |
@@ -240,7 +240,8 @@ testing of every possible authorization path.
 |---|---:|
 | Existing control and application tests | 139 |
 | Historical reporting tests | 33 |
-| Total passing tests | 172 |
+| Evidence sanitization tests | 53 |
+| Total passing tests | 225 |
 | Failed tests | 0 |
 
 Test count represents executed automated test cases,
@@ -254,20 +255,25 @@ not a measured code coverage percentage.
 | Account remediation | 18 | 0 | 0 | 100.00% |
 | Controlled configuration drift | 17 | 1 | 0 | 94.44% |
 | Terraform recovery | 18 | 0 | 0 | 100.00% |
+| Access-hardening validation | 18 | 0 | 0 | 100.00% |
+| Scheduled assessments (15) | 270 | 0 | 0 | 100.00% |
+| Total | 357 | 3 | 0 | 99.17% |
 
-All four assessments were independently retrieved
-and verified.
+All 20 stored assessments were retrieved and verified
+using a separate evidence-reading identity.
 
-These assessments were manually triggered and do not
-count toward the fourteen-day scheduled observation
-requirement.
+Five manual assessments are excluded from scheduled
+monitoring coverage calculations.
+
+See the [final assessment report](../reports/final-assessment.md)
+for the complete assessment history.
 
 ### Historical Reporting Acceptance Tests
 
 | Validation | Result |
 |---|---|
-| Historical assessments validated | 4 of 4 |
-| Total recorded evaluations | 72 |
+| Historical assessments validated | 20 of 20 |
+| Total recorded evaluations | 360 |
 | Unique assessment identifiers | Verified |
 | Historical metrics | Verified |
 | Sensitive identifier checks | 10 of 10 passed |
@@ -291,11 +297,11 @@ and do not constitute exhaustive data-loss prevention.
 - [x] Automated regression testing.
 - [x] Historical reporting.
 - [x] Temporary privileged access cleanup.
-- [ ] Successful scheduled execution verified.
-- [ ] Minimum fourteen days of scheduled monitoring.
-- [ ] Complete deployment documentation.
+- [x] Successful scheduled execution verified.
+- [ ] Minimum fourteen days of daily monitoring coverage (partially met: 13 of 14 local dates covered).
+- [x] Complete deployment documentation.
 - [ ] Deployment reproducibility review.
-- [ ] Complete operational documentation.
+- [x] Complete operational documentation.
 - [ ] Final publication security review.
 - [ ] Authorized public repository release.
 

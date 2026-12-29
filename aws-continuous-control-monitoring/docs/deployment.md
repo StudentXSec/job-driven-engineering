@@ -144,7 +144,7 @@ Run the automated regression tests.
 python -m pytest -q
 ```
 
-The validated implementation contains 172
+The validated implementation contains 225
 passing automated test cases.
 
 The dependency file includes Boto3, Botocore,

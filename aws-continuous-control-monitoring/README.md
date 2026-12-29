@@ -1,86 +1,42 @@
+
 # AWS Continuous Control Monitoring
 
-An automated cloud security monitoring system that evaluates
-AWS security configurations, collects verifiable evidence,
-detects configuration drift, and validates remediation.
+An automated AWS security monitoring system that evaluates cloud configurations, detects control failures, collects verifiable evidence, and validates remediation through infrastructure engineering and security automation.
 
-Built using Terraform, Python, Boto3, GitHub Actions,
-IAM, OpenID Connect, and Amazon S3.
-
-## Project Status
-
-| Component | Status |
-|---|---|
-| Infrastructure deployment | Implemented |
-| Automated control evaluation | Operational |
-| Federated CI/CD authentication | Operational |
-| Evidence collection and verification | Operational |
-| Controlled failure and recovery | Validated |
-| Historical reporting | Operational |
-| Automated regression testing | 225 tests passing |
-| Daily monitoring | Configured |
-| 14-day observation period | Pending completion |
-
-## Business Problem
-
-Cloud infrastructure changes continuously. Manual security
-reviews and periodic evidence collection can leave gaps
-between configuration changes and their detection.
-
-Organizations need automated mechanisms to evaluate security
-controls, identify configuration drift, collect evidence,
-and verify that remediation restores the expected state.
-
-This project implements a scoped AWS solution to demonstrate
-how these requirements can be addressed through infrastructure
-engineering and security automation.
-
-## Project Origin
-
-- Target employer: Cape
-- Target role: GRC Engineer
-- Project inspiration: GRC Engineering Club — Get Hired #9
-
-[Original job reference](https://speedrun-talent-network.com/jobs/grc-engineer-cape-f52e2052)
-
-The challenge focuses on automating security control monitoring
-and evidence collection across technical environments.
-
-This implementation addresses the AWS portion of that
-requirement through a dedicated cloud monitoring system.
-
-It is an independent portfolio project, not an implementation
-commissioned, reviewed, or endorsed by Cape.
+**Status:** Implementation and operational validation complete
+**Validation cutoff:** December 28, 2026
+**Evidence and financial review:** December 29, 2026
 
 ## Engineering Results
-
-The initial implementation was validated through four live
-AWS assessments on December 13, 2026.
 
 | Metric | Result |
 |---|---:|
 | Unique security controls | 10 |
 | Evaluations per assessment | 18 |
 | Automated tests passing | 225 |
-| Verified manual assessments | 5 |
-| Total recorded evaluations | 90 |
+| Verified assessments | 20 |
+| Manual assessments | 5 |
+| Scheduled assessments | 15 |
+| Total control evaluations | 360 |
+| Passing evaluations | 357 |
+| Failed evaluations | 3 |
 | Evaluation errors | 0 |
-| Latest validated pass rate | 100% |
+| Historical pass rate | 99.17% |
+| Scheduled pass rate | 100% |
+| Latest assessment pass rate | 100% |
+| Evidence integrity verification | 20/20 |
 
-### Historical Assessment Results
+## Business Problem and Project Origin
 
-| Assessment | Pass | Fail | Error | Pass Rate |
-|---|---:|---:|---:|---:|
-| Initial baseline | 16 | 2 | 0 | 88.89% |
-| Account remediation | 18 | 0 | 0 | 100.00% |
-| Controlled configuration drift | 17 | 1 | 0 | 94.44% |
-| Terraform recovery | 18 | 0 | 0 | 100.00% |
+Manual cloud security reviews leave gaps between configuration changes and their detection. Organizations need automated control evaluation, reliable evidence collection, and verified remediation.
 
-These results represent actual point-in-time AWS assessments,
-not simulated monitoring data.
+- **Target employer:** Cape
+- **Target role:** GRC Engineer
+- **Project inspiration:** GRC Engineering Club — Get Hired #9
 
-The manual assessments are separate from the required
-14-day scheduled monitoring observation period.
+[Original job reference](https://speedrun-talent-network.com/jobs/grc-engineer-cape-f52e2052)
+
+This independent portfolio project addresses the AWS portion of the challenge. It was not commissioned, reviewed, or endorsed by Cape.
 
 ## System Architecture
 
@@ -112,25 +68,16 @@ flowchart TD
     INF -.-> CT
 ```
 
-Infrastructure provisioning, monitoring, remediation, and
-evidence retrieval use distinct operational responsibilities.
-
-GitHub Actions authenticates through OIDC and receives
-short-lived AWS credentials rather than storing permanent
-AWS access keys.
-
 ## Technology Stack
 
 | Technology | Responsibility |
 |---|---|
 | AWS | Cloud infrastructure |
 | Terraform | Infrastructure as Code |
-| Python 3.14 | Control evaluation and reporting |
-| Boto3 | AWS API integration |
+| Python 3.14 and Boto3 | Control evaluation and AWS API integration |
 | GitHub Actions | Automated testing and scheduled execution |
-| IAM | Authorization and trust boundaries |
-| OIDC | Federated authentication |
-| Amazon S3 | Evidence storage |
+| IAM and OIDC | Authorization and federated authentication |
+| Amazon S3 | Versioned evidence storage |
 | CloudTrail | AWS API activity logging |
 | SHA-256 | Evidence integrity verification |
 | pytest | Automated regression testing |
@@ -150,224 +97,105 @@ AWS access keys.
 | NET-01 | Restricted inbound SSH and RDP | Scoped region |
 | EC2-01 | EBS encryption by default | Scoped region |
 
-Ten unique controls produce eighteen evaluations because
-each of the four S3 controls evaluates three separate buckets.
+Four S3 controls evaluate three dedicated buckets, producing 18 resource-level evaluations across 10 unique controls.
 
-### Evaluation States
+Evaluation states distinguish PASS, FAIL, ERROR, and N/A. Errors are never interpreted as passing controls.
 
-| State | Meaning |
-|---|---|
-| PASS | Observed configuration meets the defined requirement |
-| FAIL | Observed configuration violates the requirement |
-| ERROR | Evaluation could not be completed reliably |
-| N/A | Control is not applicable |
+## Infrastructure and Security Engineering
 
-Evaluation errors are not interpreted as passing controls.
+- Terraform-managed infrastructure with dedicated evidence, testing, and CloudTrail buckets.
+- S3 public access protection, encryption, versioning, HTTPS enforcement, and lifecycle policies.
+- Multi-region CloudTrail configuration with log file validation enabled.
+- Repository-specific, main-branch GitHub OIDC trust using immutable repository and owner identifiers.
+- Short-lived AWS role sessions without permanent AWS access keys in CI/CD.
+- Scoped monitoring permissions and a separately administered IAM permissions boundary.
+- Distinct provisioning, monitoring, and evidence retrieval identities.
 
-Not-applicable evaluations are excluded from the pass-rate
-denominator.
+Administrative bootstrap resources and account-wide security settings are managed outside the project Terraform lifecycle.
 
-## Infrastructure Engineering
+Operational separation is demonstrated through distinct identities controlled by one operator, not independent organizational oversight.
 
-Terraform manages the project infrastructure, including:
-
-- Three dedicated S3 buckets for evidence, control testing,
-  and CloudTrail logs.
-- S3 public access blocking.
-- Server-side encryption.
-- Bucket versioning.
-- HTTPS-only bucket policies.
-- Evidence and log lifecycle policies.
-- Multi-region CloudTrail configuration.
-- GitHub OIDC identity provider.
-- Restricted monitoring role and inline permissions.
-
-The monitoring role uses a separately administered IAM
-permissions boundary.
-
-Administrative bootstrap resources and account-wide security
-settings are managed outside the project Terraform lifecycle.
-
-No running EC2 instances, NAT gateways, or customer-managed
-KMS keys are required.
-
-## Security Automation Workflow
+## Automated Monitoring Workflow
 
 1. GitHub Actions initiates a scheduled or manual execution.
-2. The automated regression suite runs.
-3. The monitoring job authenticates to AWS through OIDC.
-4. The expected AWS account and role identity are validated.
+2. Automated regression tests run.
+3. OIDC authentication establishes a short-lived AWS session.
+4. The expected AWS account and role are validated.
 5. Python evaluates the configured security controls.
-6. Timestamped JSON evidence is generated.
-7. SHA-256 integrity information is calculated and verified.
-8. Evidence is uploaded to the versioned S3 evidence bucket.
-9. A sanitized assessment summary is published.
-10. Execution status distinguishes findings from operational
-    failures.
+6. Timestamped JSON evidence is generated and hashed.
+7. Evidence is uploaded to versioned S3 storage with checksum validation.
+8. A sanitized assessment summary is published.
 
-The daily schedule is configured for 13:17 UTC.
+Security findings are distinguished from operational failures. An assessment can successfully detect a control violation without being classified as a monitoring system failure.
 
-GitHub Actions scheduled execution is best-effort and may
-experience delays or missed runs.
+## Detection, Remediation and Recovery
 
-### Execution Outcomes
+| Assessment | Pass | Fail | Error | Pass rate |
+|---|---:|---:|---:|---:|
+| Initial stored baseline | 16 | 2 | 0 | 88.89% |
+| Account remediation | 18 | 0 | 0 | 100% |
+| Controlled configuration failure | 17 | 1 | 0 | 94.44% |
+| Terraform recovery | 18 | 0 | 0 | 100% |
+| Access-hardening validation | 18 | 0 | 0 | 100% |
+| Scheduled assessments (15) | 270 | 0 | 0 | 100% |
 
-| Exit Code | Meaning |
-|---|---|
-| 0 | Assessment completed without failures or errors |
-| 1 | Assessment completed with security findings |
-| 2 | Operational or evaluation error |
+The initial assessment identified IAM password policy and default EBS encryption findings. Both were remediated and successfully retested.
 
-Security findings are reported without treating successful
-detection as a monitoring system failure.
+A deliberate suspension of S3 versioning on the dedicated test bucket demonstrated control failure detection. Terraform restored the desired configuration, and subsequent monitoring confirmed recovery.
 
-Operational errors cause the monitoring workflow to fail.
-
-## Evidence Engineering
-
-Each assessment generates structured JSON evidence containing:
-
-- Unique assessment identifier.
-- UTC execution timestamps.
-- Assessment scope.
-- Control evaluation results.
-- Observed configuration details.
-- Remediation guidance.
-- Assessment summary.
-
-Evidence integrity is supported through:
-
-- Local SHA-256 checksum files.
-- S3 SHA-256 object checksums.
-- SHA-256 object metadata.
-- Conditional object creation.
-- S3 version identifiers.
-- Independent version-specific retrieval and verification.
-
-Raw evidence remains private.
-
-Published reports exclude configured AWS infrastructure
-identifiers and raw evaluation details.
-
-Checksums establish integrity against recorded digest values.
-They do not independently establish authenticity or prevent
-an authorized identity from replacing evidence.
-
-S3 versioning is not equivalent to immutable storage.
-
-## Controlled Failure and Recovery
-
-A deliberate configuration change was introduced exclusively
-on the dedicated control-testing bucket.
-
-The following sequence was validated:
-
-1. Establish a healthy security baseline.
-2. Suspend versioning on the test bucket.
-3. Detect infrastructure drift through Terraform.
-4. Execute the monitoring workflow.
-5. Confirm that S3-03 reports a failure for the test bucket.
-6. Confirm that the evidence and logging buckets remain healthy.
-7. Restore the expected configuration using Terraform.
-8. Execute the monitoring workflow again.
-9. Verify that all eighteen evaluations pass.
-10. Independently retrieve and verify the resulting evidence.
-
-The control pass rate changed from 100% to 94.44% and
-returned to 100% following remediation.
-
-This demonstrates detection, infrastructure reconciliation,
-and remediation verification without modifying the evidence
-storage bucket.
+The evidence and CloudTrail buckets were not subjected to the deliberate failure.
 
 [Detailed remediation records](docs/remediation.md)
 
-## Identity and Access Management
+## Operational Validation
 
-The implementation separates three operational identities.
+The original observation window covered December 14–27, 2026, using a daily schedule configured for 13:17 UTC.
 
-| Identity | Responsibility |
-|---|---|
-| Provisioning role | Deploy and reconcile project infrastructure |
-| Monitoring role | Evaluate controls and write evidence |
-| Authorized evidence reader | Retrieve and verify stored evidence |
+- 14 scheduled assessments within the original observation window.
+- 13 distinct local calendar dates covered.
+- One supplemental scheduled assessment on December 28.
+- All 270 scheduled control evaluations passed.
+- No evaluation errors across the 20 verified assessments.
 
-The monitoring role is restricted through:
+GitHub Actions did not execute on December 14 Houston time and executed twice on December 16. The exact cause of the scheduling irregularity was not established.
 
-- Repository-specific OIDC trust.
-- Immutable GitHub repository and owner identifiers.
-- Main-branch trust conditions.
-- Short-lived role sessions.
-- Scoped AWS API permissions.
-- An independently administered permissions boundary.
+The results demonstrate sustained scheduled monitoring, not uninterrupted daily coverage or real-time compliance.
 
-The lab demonstrates separation of operational duties
-through distinct identities controlled by one operator.
+## Evidence Engineering
 
-It does not establish independent organizational oversight.
+Each assessment produces timestamped JSON evidence with control results, observed configurations, assessment scope, and remediation guidance.
 
-## Historical Reporting
+Evidence integrity is supported through local SHA-256 checksums, S3 object checksums, conditional object creation, version identifiers, and separate-identity retrieval and verification.
 
-The historical reporting engine retrieves stored evidence
-using an authorized AWS identity separate from the monitoring
-role.
+All 20 stored assessment records were independently verified using an authorized evidence reader. Historical metrics were recalculated from individual control results.
 
-It validates object versions, content lengths, encryption,
-SHA-256 checksums, assessment identifiers, and account scope.
+Original evidence and version metadata were preserved in a restricted archive outside the repository.
 
-Assessment metrics are recalculated from individual control
-results rather than trusting stored summary totals.
+- [Sanitized evidence samples](evidence/samples/README.md)
+- [Final assessment report](reports/final-assessment.md)
 
-Duplicate assessment identifiers and malformed records
-are rejected.
+Checksums establish integrity against recorded digest values, not independent authenticity. S3 versioning is not immutable storage.
 
-The reporting engine generates:
+## Financial Assurance
 
-- Historical Markdown reports.
-- Machine-readable CSV reports.
-- Control pass-rate history.
-- Historical security findings.
-- Evaluation error summaries.
+| Metric | Result |
+|---|---:|
+| AWS account-level gross usage | $0.06 |
+| GitHub repository-level gross usage | $0.26 |
+| Combined gross metered usage | $0.32 |
+| Out-of-pocket expenditure | $0.00 |
 
-Historical reports are generated on demand.
+Financial figures were reviewed on December 29, 2026, before final monthly invoice settlement.
 
-## Repository Structure
+AWS promotional credits and GitHub included usage covered the observed expenditure. No running EC2 instances, NAT gateways, or customer-managed KMS keys were required.
 
-```text
-job-driven-engineering/
-├── .github/
-│   └── workflows/
-├── README.md
-└── aws-continuous-control-monitoring/
-    ├── README.md
-    ├── controls/
-    ├── docs/
-    ├── evidence/
-    │   └── samples/
-    ├── reports/
-    ├── src/
-    │   └── checks/
-    ├── terraform/
-    ├── tests/
-    └── requirements.txt
-```
+AWS costs represent account-level usage rather than isolated project expenditure.
 
-Raw evidence, local reports, Terraform state, temporary
-credentials, and local environment files are excluded
-from source control.
+[Financial assurance report](reports/financial-assurance.md)
 
 ## Local Testing
 
-Prerequisites:
-
-- Python 3.14
-- Git
-- Terraform
-- AWS CLI
-- GitHub CLI
-- An authorized AWS environment for live assessments
-
-Run the automated tests:
+From the repository root:
 
 ```bash
 cd aws-continuous-control-monitoring
@@ -380,11 +208,13 @@ python -m pip check
 python -m pytest -q
 ```
 
-The regression suite uses synthetic data and simulated AWS
-API responses. Running these tests does not require deploying
-AWS infrastructure.
+Expected regression baseline: **225 passing tests**.
 
-Expected baseline: 172 passing tests.
+The regression suite uses synthetic data and simulated AWS API responses. Running the tests does not require AWS infrastructure or credentials.
+
+Live deployment requires Terraform, AWS CLI, GitHub CLI, and an authorized AWS environment.
+
+[Deployment instructions](docs/deployment.md)
 
 ## Technical Documentation
 
@@ -394,61 +224,32 @@ Expected baseline: 172 passing tests.
 | [Requirements](docs/requirements.md) | Scope and acceptance criteria |
 | [Control Mapping](docs/control-mapping.md) | Control objectives and framework alignment |
 | [Security](docs/security.md) | Trust boundaries and security limitations |
-| [Deployment](docs/deployment.md) | Infrastructure deployment and configuration |
+| [Deployment](docs/deployment.md) | Infrastructure deployment |
 | [Operations](docs/operations.md) | Monitoring, reporting, and troubleshooting |
-| [Remediation](docs/remediation.md) | Security findings and recovery validation |
+| [Remediation](docs/remediation.md) | Findings and recovery validation |
 | [Incidents](docs/incidents.md) | Authentication incident investigation |
-
-## Production Considerations
-
-A production implementation would additionally require:
-
-- Multi-account and multi-region assessment coverage.
-- Centralized security and logging accounts.
-- Protected remote Terraform state.
-- Dedicated read-only evidence auditor identities.
-- Immutable evidence retention where required.
-- Cryptographic evidence signing.
-- Independent approval and review processes.
-- Alerting and incident management integration.
-- Monitoring of missed or delayed assessments.
-- Exception management and risk acceptance workflows.
-- Supply-chain security and dependency governance.
-- Disaster recovery and operational ownership.
-
-The current implementation deliberately limits scope
-and infrastructure expenditure while demonstrating the
-underlying engineering patterns.
+| [Release Review](docs/release-review.md) | Security assurance and residual risks |
 
 ## Engineering Lessons
 
-- Desired infrastructure configuration and observed cloud
-  configuration must be evaluated independently.
-- Authentication and authorization failures require different
-  investigation approaches.
-- Federated identity trust conditions must match actual
-  identity-provider claims.
+- Desired infrastructure state and observed security configuration require separate validation.
+- Federated identity trust conditions must match actual identity-provider claims.
 - Missing permissions must not produce false passing results.
-- Security findings are distinct from monitoring failures.
-- Evidence integrity and evidence authenticity are separate
-  security properties.
-- Remediation is incomplete until the expected state has
-  been independently verified.
-- Automated reporting must preserve the limitations of the
-  underlying assessment scope.
+- Security findings and monitoring failures are distinct operational outcomes.
+- Remediation is incomplete until recovery has been verified.
+- Scheduled automation requires monitoring of execution reliability.
+- Evidence integrity and authenticity are separate security properties.
 
-## Limitations
+## Production Considerations and Limitations
 
-This project evaluates a defined set of technical controls
-within an authorized AWS lab environment.
+A production implementation would require broader account and regional coverage, protected remote Terraform state, centralized logging, stronger evidence retention and signing, independent approval processes, missed-run alerting, dependency governance, and disaster recovery.
 
-It does not establish comprehensive AWS security coverage,
-continuous real-time compliance, or SOC 2 certification.
+The current implementation evaluates explicitly configured resources within an authorized AWS lab environment.
 
-A 100% pass rate means that all applicable evaluations
-in a particular assessment met the defined requirements.
+A 100% control pass rate does not establish that the entire AWS account is secure. Control mappings are illustrative and do not constitute SOC 2 certification or a formal compliance attestation.
 
-It does not establish that the entire AWS account is secure.
+---
 
-The scheduled observation period remains in progress
-until the required monitoring history has been collected.
+**Build. Automate. Secure.**
+
+Engineering by Chris Charles | StudentX

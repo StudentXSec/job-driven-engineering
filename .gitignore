@@ -49,3 +49,6 @@ secrets.json
 # Temporary files and logs
 *.log
 *.tmp
+
+# Generated assessment report
+/aws-continuous-control-monitoring/reports/latest.md

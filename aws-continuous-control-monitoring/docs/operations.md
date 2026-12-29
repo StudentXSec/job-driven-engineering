@@ -866,17 +866,20 @@ operation against the environment.
 | Independent evidence verification | Verified |
 | Historical reporting | Verified |
 | Daily schedule configuration | Implemented |
-| Successful scheduled execution | Pending verification |
-| Fourteen-day scheduled observation | Pending |
+| Successful scheduled execution | 15 assessments verified |
+| Fourteen-day scheduled observation | Concluded; 13 of 14 local dates covered |
 | Independent missed-run alerting | Not implemented |
 | Emergency containment exercise | Not performed |
 | Automated infrastructure retirement | Not implemented |
 
-Status reflects the original implementation
-baseline of December 13, 2026.
+Status reflects operational validation reviewed
+on December 29, 2026.
 
-Update this record when additional operational
-evidence becomes available.
+The original observation window concluded on December 27,
+with supplemental monitoring on December 28.
+
+See the [final assessment report](../reports/final-assessment.md)
+for verified results and scheduling limitations.
 
 ## 30. Supporting Documentation
 
