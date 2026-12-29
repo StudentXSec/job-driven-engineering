@@ -368,3 +368,69 @@ reactivation or decommissioning plan.
   but is outside the original verified evidence archive.
 - Infrastructure retention is temporary pending
   separately authorized decommissioning.
+
+## Final Release Assurance and Owner Acceptance
+
+Date: December 29, 2026
+
+### Final Validation Results
+
+| Validation | Result |
+|---|---|
+| Automated regression testing | 225 of 225 passed |
+| Python dependency compatibility | Passed |
+| Terraform formatting and validation | Passed |
+| GitHub Actions linting | Passed |
+| Publication inventory | 63 files reviewed |
+| Git objects enumerated | 155 |
+| Historical and local blobs scanned | 88 |
+| Targeted credential matches | None detected |
+| Historical metadata findings | Classified as non-secret |
+| Workflow logs reviewed | 22 of 22 |
+| Workflow log exposure matches | None detected |
+| Workflow summaries reviewed | 22 of 22 |
+| Local documentation links | 29 of 29 passed |
+| Sanitized evidence checksums | 4 of 4 passed |
+| Formal assessment records preserved | 20 |
+| Supplemental assessment records preserved | 1 |
+| Monitoring workflow | Disabled |
+| New GitHub OIDC sessions | Denied |
+| Session revocation policy | Verified |
+
+The supplemental assessment was retrieved, checksum
+verified, and preserved in a restricted local archive.
+
+The formal reporting dataset remains unchanged at
+20 assessments and 360 resource evaluations.
+
+### Owner Risk Acceptance
+
+On December 29, 2026, the project owner accepted
+the documented residual risks, including:
+
+- Incomplete daily monitoring coverage during the
+  original observation window.
+- Historical non-secret infrastructure metadata.
+- Limitations of targeted security exposure scanning.
+- Unverified independent fresh-account deployment.
+- Intentional administrative configuration drift.
+- Pending public repository branch protection.
+
+Requirement FR-14 remains partially met.
+
+Risk acceptance does not establish SOC 2 compliance,
+enterprise production readiness, or the absence
+of security vulnerabilities.
+
+### Release Readiness
+
+The project has completed its engineering implementation,
+operational validation, evidence preservation, financial
+assurance, and pre-publication security isolation.
+
+Repository publication remains subject to the final
+visibility change and subsequent repository protection
+verification.
+
+Infrastructure decommissioning requires separate
+owner authorization.
