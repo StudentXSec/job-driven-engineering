@@ -230,6 +230,22 @@ Live deployment requires Terraform, AWS CLI, GitHub CLI, and an authorized AWS e
 | [Incidents](docs/incidents.md) | Authentication incident investigation |
 | [Release Review](docs/release-review.md) | Security assurance and residual risks |
 
+## Infrastructure Lifecycle Status
+
+**Completed | Operationally Tested | Decommissioned**
+
+The AWS infrastructure was intentionally retired on December 29, 2026, following operational validation, security assurance, and public portfolio release.
+
+- Project-specific AWS resources and IAM roles removed.
+- Scheduled monitoring disabled and repository secrets removed.
+- Assessment evidence, CloudTrail logs, and historical Terraform artifacts preserved in three recovery-tested encrypted archives.
+- Reusable Terraform configuration retained and validated.
+- Combined reported AWS and GitHub metered usage: $0.33, fully covered by credits and included usage at closeout.
+
+No active deployment is maintained. Financial figures are preliminary, and AWS usage is account-wide.
+
+See the [Infrastructure Decommissioning and Final Assurance](docs/decommissioning.md) report for retirement procedures, evidence preservation, financial assurance, and residual risks.
+
 ## Engineering Lessons
 
 - Desired infrastructure state and observed security configuration require separate validation.
