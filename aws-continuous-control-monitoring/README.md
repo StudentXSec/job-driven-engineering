@@ -3,8 +3,8 @@
 
 An automated AWS security monitoring system that evaluates cloud configurations, detects control failures, collects verifiable evidence, and validates remediation through infrastructure engineering and security automation.
 
-**Status:** Implementation and operational validation complete
-**Validation cutoff:** December 28, 2026
+**Status:** Implementation and operational validation complete\
+**Validation cutoff:** December 28, 2026\
 **Evidence and financial review:** December 29, 2026
 
 ## Engineering Results
